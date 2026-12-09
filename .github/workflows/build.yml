@@ -1,4 +1,4 @@
-name: Build ApkDow
+name: Build AppQora
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -6,8 +6,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q ApkDow.zip -d proj
+      - name: Store config
+        run: |
+          echo '{"url":"${{ vars.SUPABASE_URL }}","anonKey":"${{ vars.SUPABASE_ANON_KEY }}"}' > proj/ApkDow/app/src/main/assets/store_config.json
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }   
+        with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.9 }
       - run: cd proj/ApkDow && gradle :app:assembleDebug --no-daemon
