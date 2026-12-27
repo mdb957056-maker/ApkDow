@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AppQora Store</title>
+<meta name="theme-color" content="#5b3fd9">
+<meta name="description" content="AppQora Store: download apps, read reviews and follow developers.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--p:#5b3fd9;--p2:#7c5cff;--bg:#fafaff;--card:#fff;--tx:#1d1b2a;--tx2:#6b6880;--line:#e8e6f4;--chip:#eeeaff;--danger:#d93f3f;--ok:#1f9d55}
+@media (prefers-color-scheme:dark){:root{--bg:#12111a;--card:#1c1a28;--tx:#f1effa;--tx2:#a29fb8;--line:#2c2a3d;--chip:#2a2542}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--tx);line-height:1.45}
+a{color:var(--p);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 14px}
+header .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--tx)}
+header .brand img{width:34px;height:34px;border-radius:9px}
+.search{flex:1;min-width:0}
+.search input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--tx);border-radius:24px;padding:10px 16px;font-size:15px;outline:none}
+.search input:focus{border-color:var(--p)}
+.btn{border:0;border-radius:24px;padding:11px 20px;font-size:15px;font-weight:700;cursor:pointer;background:var(--p);color:#fff}
+.btn.soft{background:var(--chip);color:var(--p)}
+.btn.line{background:transparent;color:var(--p);border:1.5px solid var(--p)}
+.btn.sm{padding:8px 14px;font-size:13px}
+.btn.block{display:block;width:100%;text-align:center}
+.btn[disabled]{opacity:.6}
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--p);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--chip);color:var(--p);padding:8px 16px;border-radius:20px;font-weight:600;font-size:14px;cursor:pointer}
+.chip.on{background:var(--p);color:#fff}
+h2{font-size:20px;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;color:var(--tx)}
+.card img.ic{width:64px;height:64px;border-radius:16px;object-fit:cover;background:var(--chip)}
+.card .t{font-weight:700;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .s{font-size:12.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.hrow .card{flex:none;width:150px}
+.hero{display:flex;gap:16px;align-items:center;margin-top:6px}
+.hero img.ic{width:96px;height:96px;border-radius:24px;object-fit:cover;background:var(--chip);flex:none}
+.hero h1{margin:0;font-size:26px;line-height:1.2}
+.cover{height:170px;border-radius:20px;background:linear-gradient(135deg,var(--p),var(--p2)) center/cover no-repeat;margin-bottom:14px}
+.stats{display:flex;background:var(--card);border:1px solid var(--line);border-radius:18px;margin:16px 0;text-align:center}
+.stats div{flex:1;padding:12px 4px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font-size:17px}
+.stats span{font-size:12px;color:var(--tx2)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.actions .btn{flex:1 1 150px}
+.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.shots img{height:300px;border-radius:14px;border:1px solid var(--line);flex:none;cursor:zoom-in}
+.desc{white-space:pre-wrap;word-break:break-word}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev:first-child{border:0}
+.rev .who{font-weight:700}
+.stars{color:#f5a623;letter-spacing:1px}
+.rate{font-size:30px;color:#f5a623;cursor:pointer;user-select:none}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;background:var(--bg);color:var(--tx)}
+.reply{margin:8px 0 0 12px;padding:8px 12px;background:var(--chip);border-radius:12px;font-size:14px}
+.muted{color:var(--tx2);font-size:13.5px}
+.dev{display:flex;align-items:center;gap:12px}
+.dev .avatar{width:48px;height:48px;font-size:20px}
+.badge{display:inline-block;background:var(--p);color:#fff;border-radius:50%;width:16px;height:16px;font-size:11px;line-height:16px;text-align:center;margin-left:4px;vertical-align:middle}
+.empty,.loading{text-align:center;color:var(--tx2);padding:40px 10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal .m{background:var(--card);border-radius:22px;padding:22px;max-width:380px;width:100%;text-align:center}
+.modal .m h3{margin:0 0 6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:11px 18px;border-radius:24px;font-size:14px;z-index:60;max-width:90%}
+.menu{position:absolute;right:12px;top:56px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;min-width:190px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:11px 14px;border-radius:10px;font-size:15px;cursor:pointer}
+.menu button:hover{background:var(--chip)}
+footer{text-align:center;color:var(--tx2);font-size:13px;padding:30px 10px 40px}
+.top{margin:4px 0 0}
+.back{background:none;border:0;color:var(--p);font-weight:700;font-size:15px;cursor:pointer;padding:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./" data-nav><img src="logo.png" alt=""><span>AppQora</span></a>
+  <div class="search"><input id="q" type="search" placeholder="Search apps" autocomplete="off"></div>
+  <div id="acct"></div>
+</header>
+<main id="main"><div class="loading">Loading…</div></main>
+<footer>
+  <div><a href="#" id="langBtn">বাংলা / English</a></div>
+  <div style="margin-top:6px">AppQora Store &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></div>
+</footer>
+
+<script>
+"use strict";
+/* ---------------- configuration (the anon key is public by design) ---------------- */
+var SB = "https://uxqhsckeazcsctvahfye.supabase.co";
+var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV4cWhzY2tlYXpjc2N0dmFoZnllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDAzNzQsImV4cCI6MjExMjQxNjM3NH0.aeHJrvM3hdsDYeK4M8OKaX234wUTyXArEZE-TQ2MrwA";
+var APPQORA_APK = "https://github.com/mdb957056-maker/AppkQora/releases/download/v1.0.0/AppQora.apk";
+var SITE = location.origin + location.pathname.replace(/index\.html$/, "");
+
+/* ---------------- tiny i18n ---------------- */
+var DICT = {
+  bn: {
+    "Search apps":"অ্যাপ খুঁজুন","Sign in":"সাইন ইন","Sign out":"সাইন আউট","All":"সব","Top downloads":"সবচেয়ে বেশি ডাউনলোড","New apps":"নতুন অ্যাপ",
+    "Download":"ডাউনলোড","Sign in to download":"ডাউনলোড করতে সাইন ইন করুন","Open in AppQora":"AppQora অ্যাপে খুলুন","Get the AppQora app":"AppQora অ্যাপ নিন","Share":"শেয়ার",
+    "Ratings & reviews":"রেটিং ও রিভিউ","Write a review":"রিভিউ লিখুন","Submit":"জমা দিন","Your review":"আপনার রিভিউ","Sign in to review":"রিভিউ দিতে সাইন ইন করুন",
+    "About this app":"এই অ্যাপ সম্পর্কে","Developer":"ডেভেলপার","Follow":"ফলো","Following":"ফলো করছেন","followers":"ফলোয়ার","downloads":"ডাউনলোড","reviews":"রিভিউ",
+    "No apps found":"কোনো অ্যাপ পাওয়া যায়নি","No reviews yet":"এখনও কোনো রিভিউ নেই","Sign in with Google":"Google দিয়ে সাইন ইন","Cancel":"বাতিল","Back":"পিছনে",
+    "Apps by this developer":"এই ডেভেলপারের অ্যাপ","Link copied":"লিংক কপি হয়েছে","Thanks for your review":"রিভিউর জন্য ধন্যবাদ","Developer reply":"ডেভেলপারের উত্তর",
+    "Sign in required":"সাইন ইন দরকার","You need to sign in with Google first.":"আগে Google দিয়ে সাইন ইন করতে হবে।","Pick a star rating":"তারা দিন"
+  }
+};
+var lang = localStorage.getItem("lang") || ((navigator.language || "").indexOf("bn") === 0 ? "bn" : "en");
+function t(s) { return (lang === "bn" && DICT.bn[s]) || s; }
+
+/* ---------------- helpers ---------------- */
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function $(s, r) { return (r || document).querySelector(s); }
+function toast(m) { var d = document.createElement("div"); d.className = "toast"; d.textContent = m; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+function sizeText(b) { b = +b || 0; return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
+function num(n) { n = +n || 0; return n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "K" : String(n); }
+function stars(n) { var s = ""; for (var i = 1; i <= 5; i++) s += i <= Math.round(n) ? "★" : "☆"; return s; }
+function rating(a) { return a.rating_count ? a.rating_sum / a.rating_count : 0; }
+function initial(n) { return esc((n || "?").trim().charAt(0).toUpperCase() || "?"); }
+function avatar(name, url, size) {
+  size = size || 34;
+  var st = "width:" + size + "px;height:" + size + "px;font-size:" + Math.round(size / 2.2) + "px";
+  return url ? '<img class="avatar" style="' + st + '" src="' + esc(url) + '" alt="">' : '<span class="avatar" style="' + st + '">' + initial(name) + "</span>";
+}
+function dateText(s) { return s ? String(s).slice(0, 10) : ""; }
+
+/* ---------------- session (Google sign-in through Supabase, implicit flow) ---------------- */
+var session = null;
+try { session = JSON.parse(localStorage.getItem("session") || "null"); } catch (e) {}
+function saveSession(s) { session = s; if (s) localStorage.setItem("session", JSON.stringify(s)); else localStorage.removeItem("session"); }
+
+function consumeLoginRedirect() {
+  if (!location.hash || location.hash.indexOf("access_token=") < 0) return Promise.resolve();
+  var p = new URLSearchParams(location.hash.slice(1));
+  var at = p.get("access_token"), rt = p.get("refresh_token"), ex = +p.get("expires_in") || 3600;
+  history.replaceState(null, "", location.pathname + (sessionStorage.getItem("returnTo") || ""));
+  sessionStorage.removeItem("returnTo");
+  if (!at) { toast(p.get("error_description") || "Sign-in failed"); return Promise.resolve(); }
+  saveSession({ at: at, rt: rt, exp: Date.now() + ex * 1000 - 60000, name: "", avatar: "", id: "" });
+  return fetch(SB + "/auth/v1/user", { headers: { apikey: ANON, Authorization: "Bearer " + at } })
+    .then(function (r) { return r.json(); })
+    .then(function (u) {
+      var md = u.user_metadata || {};
+      session.id = u.id; session.name = md.full_name || md.name || (u.email || "").split("@")[0];
+      session.avatar = md.avatar_url || md.picture || "";
+      saveSession(session);
+    }).catch(function () {});
+}
+
+function refreshToken() {
+  if (!session || !session.rt) return Promise.resolve(false);
+  return fetch(SB + "/auth/v1/token?grant_type=refresh_token", {
+    method: "POST", headers: { apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: session.rt })
+  }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.access_token) { saveSession(null); return false; }
+    session.at = j.access_token; session.rt = j.refresh_token || session.rt; session.exp = Date.now() + (j.expires_in || 3600) * 1000 - 60000;
+    saveSession(session);
+    return true;
+  }).catch(function () { return false; });
+}
+
+function login() {
+  sessionStorage.setItem("returnTo", location.search);
+  location.href = SB + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(SITE);
+}
+function logout() { saveSession(null); renderAcct(); route(); }
+
+/* ---------------- REST ---------------- */
+function api(method, path, body, extra) {
+  function go() {
+    var h = { apikey: ANON, Authorization: "Bearer " + (session ? session.at : ANON), "Content-Type": "application/json" };
+    for (var k in (extra || {})) h[k] = extra[k];
+    return fetch(SB + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined });
+  }
+  var pre = session && Date.now() > session.exp ? refreshToken() : Promise.resolve();
+  return pre.then(go).then(function (r) {
+    if (r.status === 401 && session) return refreshToken().then(function (ok) { return ok ? go() : r; });
+    return r;
+  }).then(function (r) {
+    if (r.status === 204 || r.headers.get("content-length") === "0") return r.ok ? null : Promise.reject(new Error("Error " + r.status));
+    return r.text().then(function (txt) {
+      var j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) { j = txt; }
+      if (!r.ok) throw new Error((j && (j.message || j.msg)) || "Error " + r.status);
+      return j;
+    });
+  });
+}
+function enc(s) { return encodeURIComponent(s); }
+
+/* ---------------- account area ---------------- */
+function renderAcct() {
+  var a = $("#acct");
+  if (!session) { a.innerHTML = '<button class="btn sm" id="loginBtn">' + esc(t("Sign in")) + "</button>"; $("#loginBtn").onclick = login; return; }
+  a.innerHTML = '<span id="me" style="cursor:pointer">' + avatar(session.name, session.avatar, 36) + "</span>";
+  $("#me").onclick = function (e) {
+    e.stopPropagation();
+    var m = document.createElement("div"); m.className = "menu";
+    m.innerHTML = '<div class="muted" style="padding:8px 14px">' + esc(session.name || "") + '</div><button id="mOut">' + esc(t("Sign out")) + "</button>";
+    document.body.appendChild(m);
+    $("#mOut", m).onclick = function () { m.remove(); logout(); };
+    setTimeout(function () { document.addEventListener("click", function f() { m.remove(); document.removeEventListener("click", f); }); }, 0);
+  };
+}
+
+function needLogin() {
+  var d = document.createElement("div"); d.className = "modal";
+  d.innerHTML = '<div class="m"><h3>' + esc(t("Sign in required")) + '</h3><p class="muted">' + esc(t("You need to sign in with Google first.")) +
+    '</p><button class="btn block" id="gl">' + esc(t("Sign in with Google")) + '</button><button class="btn soft block" id="gc" style="margin-top:8px">' + esc(t("Cancel")) + "</button></div>";
+  document.body.appendChild(d);
+  $("#gl", d).onclick = login;
+  $("#gc", d).onclick = function () { d.remove(); };
+}
+
+/* ---------------- navigation ---------------- */
+function go(search) { history.pushState(null, "", location.pathname + search); route(); window.scrollTo(0, 0); }
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[data-nav]");
+  if (!a) return;
+  e.preventDefault();
+  var u = new URL(a.href, location.href);
+  go(u.search);
+});
+window.addEventListener("popstate", route);
+
+/* ---------------- data ---------------- */
+var ALL = null;
+function loadAll() {
+  if (ALL) return Promise.resolve(ALL);
+  return api("GET", "/rest/v1/apps?select=*&status=eq.published&owner_hidden=eq.false&order=created_at.desc&limit=300").then(function (r) { ALL = r || []; return ALL; });
+}
+
+function appCard(a) {
+  return '<a class="card" href="?app=' + esc(a.id) + '" data-nav><img class="ic" loading="lazy" src="' + esc(a.icon_url || "logo.png") + '" alt=""><div class="t">' + esc(a.title) +
+    '</div><div class="s">' + esc(a.dev_name || "") + '</div><div class="s">' + (rating(a) ? rating(a).toFixed(1) + " ★ · " : "") + esc(sizeText(a.size_bytes)) + "</div></a>";
+}
+
+/* ---------------- home ---------------- */
+var cat = "", query = "";
+function home() {
+  var m = $("#main");
+  m.innerHTML = '<div class="loading">Loading…</div>';
+  loadAll().then(function (apps) {
+    var cats = []; apps.forEach(function (a) { if (a.category && cats.indexOf(a.category) < 0) cats.push(a.category); });
+    var q = query.trim().toLowerCase();
+    var list = apps.filter(function (a) {
+      if (cat && a.category !== cat) return false;
+      if (!q) return true;
+      return (a.title + " " + (a.dev_name || "") + " " + (a.short_desc || "") + " " + (a.tags || []).join(" ")).toLowerCase().indexOf(q) >= 0;
+    });
+    var h = '<div class="chips"><button class="chip' + (cat ? "" : " on") + '" data-cat="">' + esc(t("All")) + "</button>";
+    cats.forEach(function (c) { h += '<button class="chip' + (cat === c ? " on" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + "</button>"; });
+    h += "</div>";
+    if (!list.length) h += '<div class="empty">' + esc(t("No apps found")) + "</div>";
+    else if (!q && !cat) {
+      var top = list.slice().sort(function (a, b) { return b.downloads - a.downloads; }).slice(0, 12);
+      h += "<h2>" + esc(t("Top downloads")) + '</h2><div class="hrow">' + top.map(appCard).join("") + "</div>";
+      h += "<h2>" + esc(t("New apps")) + '</h2><div class="grid">' + list.map(appCard).join("") + "</div>";
+    } else h += '<div class="grid" style="margin-top:8px">' + list.map(appCard).join("") + "</div>";
+    m.innerHTML = h;
+    m.querySelectorAll(".chip").forEach(function (b) { b.onclick = function () { cat = b.getAttribute("data-cat"); home(); }; });
+  }).catch(function (e) { m.innerHTML = '<div class="empty">' + esc(e.message) + "</div>"; });
+}
+
+/* ---------------- app page ---------------- */
+function appPage(id) {
+  var m = $("#main");
+  m.innerHTML = '<div class="loading">Loading…</div>';
+  Promise.all([
+    api("GET", "/rest/v1/apps?select=*&id=eq." + enc(id)),
+    api("GET", "/rest/v1/reviews?select=*&order=created_at.desc&limit=100&app_id=eq." + enc(id))
+  ]).then(function (r) {
+    var a = r[0] && r[0][0];
+    if (!a || a.status !== "published" || a.owner_hidden) { m.innerHTML = '<button class="back" data-back>← ' + esc(t("Back")) + '</button><div class="empty">' + esc(t("No apps found")) + "</div>"; bindBack(); return; }
+    document.title = a.title + " - AppQora Store";
+    drawApp(a, r[1] || []);
+    api("GET", "/rest/v1/profiles?select=*&id=eq." + enc(a.owner)).then(function (p) { var pr = p && p[0]; if (pr) { var el = $("#devBox"); if (el) el.innerHTML = devLine(a, pr); } }).catch(function () {});
+  }).catch(function (e) { m.innerHTML = '<div class="empty">' + esc(e.message) + "</div>"; });
+}
+function bindBack() { document.querySelectorAll("[data-back]").forEach(function (b) { b.onclick = function () { if (history.length > 1) history.back(); else go(""); }; }); }
+function devLine(a, pr) {
+  var name = (pr && pr.name) || a.dev_name || "Developer";
+  return '<a class="dev" href="?dev=' + esc(a.owner) + '" data-nav>' + avatar(name, (pr && pr.avatar_url) || a.dev_avatar, 48) + "<div><b>" + esc(name) +
+    ((pr && pr.verified) || a.dev_verified ? '<span class="badge">✓</span>' : "") + '</b><div class="muted">' + esc(t("Developer")) + "</div></div></a>";
+}
+
+function drawApp(a, revs) {
+  var m = $("#main"), r = rating(a);
+  var h = '<button class="back" data-back>← ' + esc(t("Back")) + "</button>";
+  if (a.cover_url) h += '<div class="cover" style="background-image:url(\'' + esc(a.cover_url).replace(/'/g, "%27") + "')\"></div>";
+  h += '<div class="hero"><img class="ic" src="' + esc(a.icon_url || "logo.png") + '" alt=""><div><h1>' + esc(a.title) + '</h1><div id="devBox">' + devLine(a, null) + '</div><div class="muted">' + esc(a.category || "") + " · v" + esc(a.version || "") + "</div></div></div>";
+  h += '<div class="stats"><div><b>' + (r ? r.toFixed(1) + " ★" : "—") + "</b><span>" + a.rating_count + " " + esc(t("reviews")) + "</span></div><div><b>" + esc(sizeText(a.size_bytes)) +
+    "</b><span>APK</span></div><div><b>" + num(a.downloads) + "</b><span>" + esc(t("downloads")) + "</span></div></div>";
+  h += '<div class="actions"><button class="btn" id="dl">' + esc(session ? t("Download") : t("Sign in to download")) + '</button><button class="btn soft" id="sh">' + esc(t("Share")) + "</button></div>";
+  h += '<div class="actions"><a class="btn line sm" style="text-align:center" href="appqora://app/' + esc(a.id) + '">' + esc(t("Open in AppQora")) + '</a><a class="btn line sm" style="text-align:center" href="' + APPQORA_APK + '">' + esc(t("Get the AppQora app")) + "</a></div>";
+  if (a.screenshots && a.screenshots.length) h += '<div class="shots">' + a.screenshots.map(function (s) { return '<img loading="lazy" src="' + esc(s) + '" alt="" data-shot="' + esc(s) + '">'; }).join("") + "</div>";
+  h += "<h2>" + esc(t("About this app")) + '</h2><div class="box desc">' + esc(a.description || a.short_desc || "") + '</div><div class="muted">' + esc(dateText(a.created_at)) + "</div>";
+  h += "<h2>" + esc(t("Ratings & reviews")) + '</h2><div class="box" id="rvForm"></div><div class="box" id="rvList"></div>';
+  m.innerHTML = h;
+  bindBack();
+  $("#dl").onclick = function () { download(a, this); };
+  $("#sh").onclick = function () { share(a); };
+  m.querySelectorAll("[data-shot]").forEach(function (i) { i.onclick = function () { window.open(i.getAttribute("data-shot"), "_blank"); }; });
+  drawReviews(a, revs);
+}
+
+function download(a, btn) {
+  if (!session) { needLogin(); return; }
+  if (!a.apk_url) { toast("No APK file"); return; }
+  btn.disabled = true;
+  api("POST", "/rest/v1/rpc/increment_downloads", { p_app: a.id }).catch(function () {}).then(function () {
+    var l = document.createElement("a"); l.href = a.apk_url; l.download = (a.title || "app") + ".apk"; document.body.appendChild(l); l.click(); l.remove();
+    toast("Downloading…");
+    setTimeout(function () { btn.disabled = false; }, 2500);
+  });
+}
+function share(a) {
+  var url = SITE + "a.html?app=" + a.id;
+  if (navigator.share) navigator.share({ title: a.title, text: a.title + " on AppQora", url: url }).catch(function () {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast(t("Link copied")); });
+  else prompt("Link", url);
+}
+
+function drawReviews(a, revs) {
+  var f = $("#rvForm"), l = $("#rvList");
+  var mine = session ? revs.filter(function (x) { return x.user_id === session.id; })[0] : null;
+  var pick = mine ? mine.rating : 0;
+  if (!session) f.innerHTML = '<button class="btn soft block" id="rvLogin">' + esc(t("Sign in to review")) + "</button>";
+  else {
+    f.innerHTML = '<div class="muted">' + esc(t("Write a review")) + '</div><div id="st"></div><textarea id="rvText" placeholder="' + esc(t("Your review")) + '"></textarea><div style="margin-top:8px"><button class="btn sm" id="rvGo">' + esc(t("Submit")) + "</button></div>";
+    $("#rvText").value = mine ? mine.body || "" : "";
+    var drawStars = function () {
+      var s = ""; for (var i = 1; i <= 5; i++) s += '<span class="rate" data-r="' + i + '">' + (i <= pick ? "★" : "☆") + "</span>";
+      $("#st").innerHTML = s;
+      $("#st").querySelectorAll(".rate").forEach(function (e) { e.onclick = function () { pick = +e.getAttribute("data-r"); drawStars(); }; });
+    };
+    drawStars();
+    $("#rvGo").onclick = function () {
+      if (!pick) { toast(t("Pick a star rating")); return; }
+      this.disabled = true;
+      var btn = this;
+      api("POST", "/rest/v1/reviews?on_conflict=app_id,user_id", { app_id: a.id, rating: pick, body: $("#rvText").value.trim(), user_name: session.name || "" },
+        { Prefer: "resolution=merge-duplicates,return=minimal" })
+        .then(function () { toast(t("Thanks for your review")); appPage(a.id); })
+        .catch(function (e) { btn.disabled = false; toast(e.message); });
+    };
+  }
+  var lg = $("#rvLogin"); if (lg) lg.onclick = login;
+  l.innerHTML = revs.length ? revs.map(function (x) {
+    return '<div class="rev"><div class="who">' + esc(x.user_name || "User") + ' <span class="stars">' + stars(x.rating) + '</span></div><div class="muted">' + esc(dateText(x.created_at)) + "</div><div class=\"desc\">" + esc(x.body || "") + "</div>" +
+      (x.dev_reply ? '<div class="reply"><b>' + esc(t("Developer reply")) + ":</b> " + esc(x.dev_reply) + "</div>" : "") + "</div>";
+  }).join("") : '<div class="muted">' + esc(t("No reviews yet")) + "</div>";
+}
+
+/* ---------------- developer page ---------------- */
+function devPage(id) {
+  var m = $("#main");
+  m.innerHTML = '<div class="loading">Loading…</div>';
+  Promise.all([
+    api("GET", "/rest/v1/profiles?select=*&id=eq." + enc(id)),
+    api("GET", "/rest/v1/apps?select=*&status=eq.published&owner_hidden=eq.false&order=created_at.desc&owner=eq." + enc(id)),
+    api("POST", "/rest/v1/rpc/follower_count", { p_dev: id }).catch(function () { return 0; }),
+    session ? api("GET", "/rest/v1/follows?select=dev&dev=eq." + enc(id)).catch(function () { return []; }) : Promise.resolve([])
+  ]).then(function (r) {
+    var p = r[0] && r[0][0] || { name: "Developer" }, apps = r[1] || [], followers = +r[2] || 0, following = !!(r[3] && r[3].length) && session;
+    var self = session && session.id === id;
+    document.title = (p.name || "Developer") + " - AppQora Store";
+    var h = '<button class="back" data-back>← ' + esc(t("Back")) + '</button><div class="box"><div class="dev">' + avatar(p.name, p.avatar_url, 64) + '<div style="flex:1"><h1 style="margin:0;font-size:22px">' + esc(p.name || "Developer") +
+      (p.verified ? '<span class="badge">✓</span>' : "") + '</h1><div class="muted"><span id="fc">' + followers + "</span> " + esc(t("followers")) + "</div></div>" +
+      (self ? "" : '<button class="btn' + (following ? " soft" : "") + '" id="fl">' + esc(following ? t("Following") : t("Follow")) + "</button>") + "</div>" +
+      (p.bio ? '<p class="desc">' + esc(p.bio) + "</p>" : "") + "</div>";
+    h += "<h2>" + esc(t("Apps by this developer")) + '</h2><div class="grid">' + apps.map(appCard).join("") + "</div>";
+    m.innerHTML = h;
+    bindBack();
+    var fl = $("#fl");
+    if (fl) fl.onclick = function () {
+      if (!session) { needLogin(); return; }
+      fl.disabled = true;
+      var req = following ? api("DELETE", "/rest/v1/follows?dev=eq." + enc(id)) : api("POST", "/rest/v1/follows", { dev: id }, { Prefer: "return=minimal,resolution=ignore-duplicates" });
+      req.then(function () { devPage(id); }).catch(function (e) { fl.disabled = false; toast(e.message); });
+    };
+  }).catch(function (e) { m.innerHTML = '<div class="empty">' + esc(e.message) + "</div>"; });
+}
+
+/* ---------------- router ---------------- */
+function route() {
+  var p = new URLSearchParams(location.search);
+  document.title = "AppQora Store";
+  if (p.get("app")) appPage(p.get("app"));
+  else if (p.get("dev")) devPage(p.get("dev"));
+  else home();
+}
+
+/* ---------------- start ---------------- */
+$("#q").placeholder = t("Search apps");
+$("#q").addEventListener("input", function () {
+  query = this.value;
+  if (location.search) { history.pushState(null, "", location.pathname); }
+  home();
+});
+$("#langBtn").onclick = function (e) { e.preventDefault(); lang = lang === "bn" ? "en" : "bn"; localStorage.setItem("lang", lang); $("#q").placeholder = t("Search apps"); renderAcct(); route(); };
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+consumeLoginRedirect().then(function () { renderAcct(); route(); });
+</script>
+</body>
+</html>
