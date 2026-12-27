@@ -10,6 +10,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="AppQora Store: download apps, read reviews and follow developers.">
+<meta property="og:title" content="AppQora Store">
+<meta property="og:description" content="Download apps, read reviews and follow developers.">
+<meta property="og:image" content="https://mdb957056-maker.github.io/ApkDow/icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -213,7 +216,7 @@ var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI
 var APPQORA_APK = "https://github.com/mdb957056-maker/AppkQora/releases/download/v1.0.0/AppQora.apk";
 
 
-var SITE = "https://mdb957056-maker.github.io/AppkQora/";
+var SITE = "https://mdb957056-maker.github.io/ApkDow/";
 
 /* ============ language (follows the phone) ============ */
 var DICT = {
@@ -659,7 +662,7 @@ function drawApp(a, revs) {
   m.innerHTML = h;
   bindBack();
   $("#dl").onclick = function () { download(a, this); };
-  $("#shb").onclick = function () { share(a.title, SITE + "a.html?app=" + a.id); };
+  $("#shb").onclick = function () { shareApp(a); };
   $("#wb").onclick = function () { toggleWish(a.id); this.className = "ibtn" + (inWish(a.id) ? " on" : ""); this.innerHTML = inWish(a.id) ? IC.heartOn : IC.heart; };
   var dm = $("#dm"); if (dm) dm.onclick = function () { var d = $("#ds"), c = d.classList.toggle("clamp"); dm.textContent = t(c ? "Read more" : "Show less"); };
   $$("[data-shot]", m).forEach(function (i) { i.onclick = function () { lightbox(shots, +i.getAttribute("data-shot")); }; });
@@ -698,6 +701,43 @@ function share(title, url) {
   if (navigator.share) navigator.share({ title: title, url: url }).catch(function () {});
   else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast(t("Link copied")); });
   else prompt("Link", url);
+}
+function loadImg(u) {
+  return new Promise(function (ok) {
+    if (!u) return ok(null);
+    var i = new Image(); i.crossOrigin = "anonymous";
+    i.onload = function () { ok(i); }; i.onerror = function () { ok(null); };
+    i.src = u;
+  });
+}
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+/* share a picture card (like the Android app) together with the link */
+function shareApp(a) {
+  var url = SITE + "a.html?app=" + a.id;
+  if (!navigator.share || !window.File || !navigator.canShare) { share(a.title, url); return; }
+  Promise.all([loadImg("logo.png"), loadImg(a.icon_url)]).then(function (im) {
+    var cv = document.createElement("canvas"); cv.width = 1000; cv.height = 520;
+    var c = cv.getContext("2d");
+    var g = c.createLinearGradient(0, 0, 1000, 520); g.addColorStop(0, "#3b2a9e"); g.addColorStop(1, "#6a4bff");
+    c.fillStyle = g; c.fillRect(0, 0, 1000, 520);
+    if (im[0]) { rr(c, 40, 32, 64, 64, 16); c.save(); c.clip(); c.drawImage(im[0], 40, 32, 64, 64); c.restore(); }
+    c.fillStyle = "#fff"; c.font = "bold 40px sans-serif"; c.textBaseline = "middle"; c.fillText("AppQora", 120, 64);
+    c.fillStyle = "#fff"; rr(c, 40, 130, 920, 270, 36); c.fill();
+    if (im[1]) { c.save(); rr(c, 70, 165, 200, 200, 44); c.clip(); c.drawImage(im[1], 70, 165, 200, 200); c.restore(); }
+    else { c.fillStyle = "#ece8ff"; rr(c, 70, 165, 200, 200, 44); c.fill(); }
+    function fit(txt, max, font) { var n = txt; c.font = font; while (n.length > 3 && c.measureText(n).width > max) n = n.slice(0, -2); return n === txt ? n : n + "…"; }
+    c.fillStyle = "#1d1b2a"; c.textBaseline = "alphabetic";
+    c.fillText(fit(a.title || "", 620, "bold 54px sans-serif"), 300, 230);
+    c.fillStyle = "#6b6880"; c.fillText(fit(a.dev_name || "", 620, "32px sans-serif"), 300, 280);
+    c.fillText(fit(a.category || "", 620, "28px sans-serif"), 300, 322);
+    if (rating(a)) { c.fillStyle = "#5b3fd9"; c.font = "bold 32px sans-serif"; c.fillText("★ " + rating(a).toFixed(1), 300, 366); }
+    c.fillStyle = "#fff"; c.font = "bold 34px sans-serif"; c.fillText("Get it on AppQora", 40, 470);
+    return new Promise(function (ok) { cv.toBlob(ok, "image/png"); });
+  }).then(function (blob) {
+    var f = new File([blob], "appqora.png", { type: "image/png" });
+    if (navigator.canShare({ files: [f] })) return navigator.share({ files: [f], text: url }).catch(function () {});
+    share(a.title, url);
+  }).catch(function () { share(a.title, url); });
 }
 function drawReviews(a, revs, sort) {
   var f = $("#rvForm"), l = $("#rvList");
