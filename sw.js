@@ -1,6 +1,6 @@
 // AppQora Store service worker: offline fallback + update notification.
-const CACHE = 'appqora-store-v2';
-const SHELL = ['./', 'index.html', 'logo.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
+const CACHE = 'appqora-store-v3';
+const SHELL = ['./', 'index.html', 'logo.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'splash.jpg', 'manifest.webmanifest'];
 self.addEventListener('install', e => {
   // No skipWaiting here: the page shows an "update available" bar and asks the worker to activate.
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))));
