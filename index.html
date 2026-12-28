@@ -18,7 +18,9 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--p:#5b3fd9;--p2:#8a6dff;--bg:#faf8ff;--card:#fff;--tx:#1d1b2a;--tx2:#6b6880;--line:#e8e6f4;--chip:#ece8ff;--nav:#f1edff;--sk1:#ece9f7;--sk2:#f7f5ff;--sh:0 6px 24px rgba(60,40,140,.12);--bga:rgba(250,248,255,.88);--nava:rgba(241,237,255,.92)}
-@media (prefers-color-scheme:dark){:root{--bg:#12111a;--card:#1c1a28;--tx:#f1effa;--tx2:#a29fb8;--line:#2c2a3d;--chip:#2a2542;--nav:#1a1726;--sk1:#221f33;--sk2:#2c2842;--sh:0 6px 24px rgba(0,0,0,.4);--bga:rgba(18,17,26,.88);--nava:rgba(26,23,38,.92)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12111a;--card:#1c1a28;--tx:#f1effa;--tx2:#a29fb8;--line:#2c2a3d;--chip:#2a2542;--nav:#1a1726;--sk1:#221f33;--sk2:#2c2842;--sh:0 6px 24px rgba(0,0,0,.4);--bga:rgba(18,17,26,.88);--nava:rgba(26,23,38,.92)}}
+:root[data-theme=dark]{--bg:#12111a;--card:#1c1a28;--tx:#f1effa;--tx2:#a29fb8;--line:#2c2a3d;--chip:#2a2542;--nav:#1a1726;--sk1:#221f33;--sk2:#2c2842;--sh:0 6px 24px rgba(0,0,0,.4);--bga:rgba(18,17,26,.88);--nava:rgba(26,23,38,.92)}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;max-width:100%;overflow-x:clip;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{overscroll-behavior-y:contain;scroll-behavior:smooth}
@@ -120,8 +122,7 @@ select{border:1px solid var(--line);background:var(--card);color:var(--tx);borde
 .si img{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none;background:var(--chip)}
 .si .x{margin-left:auto;padding:6px;border-radius:50%;display:flex}
 .si .x svg{width:18px;height:18px;color:var(--tx2)}
-.sm .top,.sm nav{display:none}
-body.sm{padding-bottom:20px}
+.sm .top{display:none}
 .cover{height:190px;border-radius:22px;background:linear-gradient(135deg,var(--p),var(--p2)) center/cover no-repeat;margin:4px 0 16px}
 .hero{display:flex;gap:16px;align-items:center}
 .hero img{width:92px;height:92px;border-radius:22px;object-fit:cover;background:var(--chip);flex:none}
@@ -189,11 +190,21 @@ nav button i{display:flex;width:60px;height:30px;border-radius:15px;align-items:
 nav button svg{width:24px;height:24px}
 nav button.on{color:var(--p)}
 nav button.on i{background:var(--chip)}
+.mi{display:flex;align-items:center;gap:16px;padding:14px 6px;color:var(--tx);cursor:pointer;border:0;background:none;width:100%;text-align:left;font:inherit;border-radius:16px}
+.mi:active{background:var(--chip)}
+.mi>i{width:44px;height:44px;border-radius:14px;background:var(--chip);color:var(--p);display:flex;align-items:center;justify-content:center;flex:none}
+.mi>i svg{width:22px;height:22px}
+.mi div{flex:1;min-width:0}.mi b{display:block;font-size:16px}.mi span{font-size:13px;color:var(--tx2)}
+.mi>svg{width:22px;height:22px;color:var(--tx2);flex:none}
+.hdr{text-align:center;padding:26px 16px 18px}
+.nt{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:12px}
+.nt:first-child{border:0}
+.nt img{width:40px;height:40px;border-radius:12px;flex:none;object-fit:cover}
+.nt b{display:block}.nt .bd{white-space:pre-wrap;word-break:break-word;font-size:14.5px}
 /* desktop */
 @media (min-width:700px){.slide{flex-basis:460px}.rows{grid-template-columns:1fr 1fr}.cats{grid-template-columns:repeat(4,1fr)}.shots{margin-left:0;margin-right:0;padding-left:0;padding-right:0}.carw{margin-left:0;margin-right:0}.car{padding-left:0;padding-right:0}}
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   body{padding-bottom:20px;padding-left:96px}
-  body.sm{padding-left:0}
   nav{top:0;bottom:0;right:auto;width:96px;flex-direction:column;justify-content:flex-start;gap:14px;padding:90px 0 0;border-top:0;border-right:1px solid var(--line)}
   nav button{flex:none}
   .top{padding-left:110px;margin-left:-96px;margin-right:0}
@@ -218,9 +229,9 @@ nav button.on i{background:var(--chip)}
 </div></div>
 <main id="main"></main>
 <nav>
-  <button id="nHome" class="on"><i><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg></i><span></span></button>
-  <button id="nCats"><i><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></i><span></span></button>
-  <button id="nWish"><i><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg></i><span></span></button>
+  <button id="nGames"><i><svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></i><span></span></button>
+  <button id="nApps" class="on"><i><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></i><span></span></button>
+  <button id="nSearch"><i><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></i><span></span></button>
   <button id="nMe"><i><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3 0-8 1.5-8 4.5V20h16v-1.5c0-3-5-4.5-8-4.5z"/></svg></i><span></span></button>
 </nav>
 
@@ -249,7 +260,9 @@ var DICT = {
   "Added to wishlist":"উইশলিস্টে যোগ হয়েছে","Removed from wishlist":"উইশলিস্ট থেকে সরানো হয়েছে","Your wishlist is empty. Tap the heart on an app to save it.":"উইশলিস্ট খালি। অ্যাপে ♥ চাপলে এখানে জমা হবে।",
   "You are offline — showing saved data":"অফলাইন — সংরক্ষিত তথ্য দেখাচ্ছে","New version available":"নতুন ভার্সন এসেছে","Refresh":"রিফ্রেশ","Install app":"অ্যাপ ইনস্টল","Updating…":"আপডেট হচ্ছে…",
   "Couldn't load. Pull down to retry.":"লোড হয়নি। নিচে টেনে আবার চেষ্টা করুন।","Editor's Choice":"এডিটরস চয়েস","Most popular":"সবচেয়ে জনপ্রিয়","Games":"গেমস","Tools":"টুলস","Bangladesh":"বাংলাদেশ",
-  "Newest first":"নতুন আগে","Oldest":"পুরনো","apps in your wishlist":"টি অ্যাপ উইশলিস্টে","Open":"খুলুন","Trending now":"এখন ট্রেন্ডিং","Sign in to follow":"ফলো করতে সাইন ইন করুন"
+  "Newest first":"নতুন আগে","Oldest":"পুরনো","apps in your wishlist":"টি অ্যাপ উইশলিস্টে","Open":"খুলুন","Apps":"অ্যাপস","Search":"সার্চ","You":"আপনি","Favorite apps":"প্রিয় অ্যাপ","Following developers":"ফলো করা ডেভেলপার","Notifications":"নোটিফিকেশন","Join our community":"আমাদের কমিউনিটিতে যোগ দিন",
+"Publish your app":"আপনার অ্যাপ পাবলিশ করুন","Theme":"থিম","System":"সিস্টেম","Light":"লাইট","Dark":"ডার্ক","Download AppQora to publish apps":"পাবলিশ করতে AppQora অ্যাপ নামান","Chat, get help and updates":"চ্যাট, সাহায্য ও আপডেট",
+"No new notifications":"নতুন নোটিফিকেশন নেই","Not following anyone yet":"এখনও কাউকে ফলো করেননি","Sign in to see this":"দেখতে সাইন ইন করুন","Saved apps":"সংরক্ষিত অ্যাপ","Share":"শেয়ার","Trending now":"এখন ট্রেন্ডিং","Sign in to follow":"ফলো করতে সাইন ইন করুন"
 };
 var lang = (navigator.language || "").toLowerCase().indexOf("bn") === 0 ? "bn" : "en";
 function t(s) { return (lang === "bn" && DICT[s]) || s; }
@@ -283,6 +296,14 @@ var IC = {
   share: '<svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>',
   close: '<svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>',
   hist: '<svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"/></svg>',
+  chev: '<svg viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>',
+  users: '<svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>',
+  bell: '<svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>',
+  send: '<svg viewBox="0 0 24 24"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>',
+  upload: '<svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>',
+  dl: '<svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>',
+  theme: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>',
+  out: '<svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>',
   search: '<svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>'
 };
 var SOCIAL = [["telegram", "Telegram"], ["tiktok", "TikTok"], ["facebook", "Facebook"], ["youtube", "YouTube"], ["instagram", "Instagram"], ["whatsapp", "WhatsApp"], ["x", "X"], ["github", "GitHub"], ["website", "Website"]];
@@ -409,16 +430,18 @@ var COLLECTIONS = [
   { n: "Bangladesh", f: function (a) { return (a.tags || []).some(function (x) { return String(x).toLowerCase() === "bangladesh"; }); }, s: "dl" }
 ];
 function colItems(i) { var c = COLLECTIONS[i]; return c ? sortBy(ALL.filter(c.f), c.s).slice(0, 60) : []; }
-function categories() {
+function isGame(a) { return /game/i.test(a.category || ""); }
+function poolOf(list, mode) { return mode === "games" ? list.filter(isGame) : mode === "apps" ? list.filter(function (a) { return !isGame(a); }) : list; }
+function categories(list) {
   var m = {};
-  ALL.forEach(function (a) { if (a.category) m[a.category] = (m[a.category] || 0) + 1; });
+  (list || ALL).forEach(function (a) { if (a.category) m[a.category] = (m[a.category] || 0) + 1; });
   return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).map(function (k) { return { n: k, c: m[k] }; });
 }
-function developers() {
+function developers(list) {
   var m = {};
-  ALL.forEach(function (a) {
-    var d = m[a.owner] || (m[a.owner] = { id: a.owner, name: a.dev_name, avatar: a.dev_avatar, n: 0, dl: 0 });
-    d.n++; d.dl += a.downloads || 0; if (!d.avatar && a.dev_avatar) d.avatar = a.dev_avatar; if (!d.name && a.dev_name) d.name = a.dev_name;
+  (list || ALL).forEach(function (a) {
+    var d = m[a.owner] || (m[a.owner] = { id: a.owner, name: a.dev_name, avatar: a.dev_avatar, n: 0, dl: 0, v: false });
+    d.n++; d.dl += a.downloads || 0; if (a.dev_verified) d.v = true; if (!d.avatar && a.dev_avatar) d.avatar = a.dev_avatar; if (!d.name && a.dev_name) d.name = a.dev_name;
   });
   return Object.keys(m).map(function (k) { return m[k]; }).filter(function (d) { return d.name; }).sort(function (a, b) { return b.dl - a.dl || b.n - a.n; });
 }
@@ -463,8 +486,8 @@ var deferredPrompt = null;
 function renderChrome() {
   $("#acct").innerHTML = session ? avatar(session.name, session.avatar, 38) : "";
   $("#acct").onclick = function () { go("?tab=me"); };
-  var names = ["Home", "Categories", "Wishlist", "Account"];
-  ["nHome", "nCats", "nWish", "nMe"].forEach(function (id, i) { $("#" + id + " span").textContent = t(names[i]); });
+  var names = ["Games", "Apps", "Search", "You"];
+  ["nGames", "nApps", "nSearch", "nMe"].forEach(function (id, i) { $("#" + id + " span").textContent = t(names[i]); });
   $("#fk").textContent = t("Search apps");
   var ib = $("#instBtn"); ib.textContent = t("Install app"); ib.hidden = !deferredPrompt;
 }
@@ -542,12 +565,12 @@ $("#fkBar").addEventListener("click", function () { go("?s=1"); });
 $("#logo").addEventListener("click", function (e) { e.stopPropagation(); go(""); });
 
 /* ============ home ============ */
-function home() {
-  var m = $("#main");
+function home(mode) {
+  var m = $("#main"), mq = mode === "games" ? "&m=games" : "";
   m.innerHTML = skHome();
-  loadAll().then(function (apps) {
+  loadAll().then(function (all) {
     netState();
-    var h = "";
+    var apps = poolOf(all, mode), h = "";
     var feat = apps.filter(function (a) { return a.featured; });
     if (!feat.length) feat = sortBy(apps, "dl").slice(0, 5);
     feat = feat.slice(0, 6);
@@ -557,19 +580,18 @@ function home() {
         return '<a class="slide" href="?app=' + esc(a.id) + '" data-nav style="' + bg + '"><img src="' + esc(a.icon_url || "logo.png") + '" alt=""><div style="min-width:0"><b>' + esc(a.title) + "</b><span>" + esc(a.dev_name || "") + (rating(a) ? " · " + rating(a).toFixed(1) + " ★" : "") + "</span></div></a>";
       }).join("") + '</div><div class="dots" id="dots">' + feat.map(function (_, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") + "</div></div>";
     }
-    var cats = categories();
-    h += '<div class="chips"><button class="chip on">' + esc(t("All")) + '</button><button class="chip" data-g="?list=popular">' + esc(t("Popular")) + '</button><button class="chip" data-g="?list=top">' + esc(t("Top rated")) + "</button>" +
+    var cats = categories(apps);
+    h += '<div class="chips"><button class="chip on">' + esc(t("All")) + '</button><button class="chip" data-g="?list=popular' + mq + '">' + esc(t("Popular")) + '</button><button class="chip" data-g="?list=top' + mq + '">' + esc(t("Top rated")) + "</button>" +
       cats.slice(0, 10).map(function (c) { return '<button class="chip" data-g="?cat=' + enc(c.n) + '">' + esc(c.n) + "</button>"; }).join("") + "</div>";
-    var rv = recent.map(function (id) { return BYID[id]; }).filter(Boolean);
+    var rv = recent.map(function (id) { return BYID[id]; }).filter(function (a) { return a && (mode ? (mode === "games") === isGame(a) : true); });
     h += section(t("Recently viewed"), rv.slice(0, 10), "?list=recent");
-    h += section(t("Trending this week"), sortBy(apps, "dl").slice(0, 12), "?list=popular");
-    var rec = recommended(apps);
-    h += section(t("Recommended for you"), rec, "");
-    h += section(t("New & updated"), sortBy(apps, "upd").slice(0, 12), "?list=new");
-    h += section(t("Top rated"), sortBy(apps.filter(function (a) { return a.rating_count; }), "rate").slice(0, 12), "?list=top");
-    var devs = developers().slice(0, 12);
+    h += section(t("Trending this week"), sortBy(apps, "dl").slice(0, 12), "?list=popular" + mq);
+    h += section(t("Recommended for you"), recommended(apps), "");
+    h += section(t("New & updated"), sortBy(apps, "upd").slice(0, 12), "?list=new" + mq);
+    h += section(t("Top rated"), sortBy(apps.filter(function (a) { return a.rating_count; }), "rate").slice(0, 12), "?list=top" + mq);
+    var devs = developers(apps).slice(0, 12);
     if (devs.length) h += '<div class="sec"><h2>' + esc(t("Popular developers")) + '</h2></div><div class="hrow">' + devs.map(function (d) {
-      return '<a class="dv" href="?dev=' + esc(d.id) + '" data-nav>' + avatar(d.name, d.avatar, 72) + '<div class="n">' + esc(d.name) + '</div><div class="c">' + d.n + " " + esc(t("apps")) + "</div></a>";
+      return '<a class="dv" href="?dev=' + esc(d.id) + '" data-nav>' + avatar(d.name, d.avatar, 72) + '<div class="n">' + esc(d.name) + (d.v ? '<span class="badge">✓</span>' : "") + '</div><div class="c">' + d.n + " " + esc(t("apps")) + "</div></a>";
     }).join("") + "</div>";
     var cols = COLLECTIONS.map(function (c, i) { return { i: i, n: c.n, c: apps.filter(c.f).length }; }).filter(function (c) { return c.c; });
     if (cols.length) h += '<div class="sec"><h2>' + esc(t("Collections")) + '</h2></div><div class="chips">' + cols.map(function (c) { return '<button class="chip" data-g="?col=' + c.i + '">' + esc(t(c.n)) + "</button>"; }).join("") + "</div>";
@@ -657,7 +679,51 @@ function catsPage() {
 function wishPage() {
   withData(function () {
     var items = wish.map(function (id) { return BYID[id]; }).filter(Boolean);
-    listPage(t("Wishlist"), items, { nobar: true, emptyMsg: "Your wishlist is empty. Tap the heart on an app to save it." });
+    listPage(t("Favorite apps"), items, { nobar: true, emptyMsg: "Your wishlist is empty. Tap the heart on an app to save it." });
+  });
+}
+function ago(iso) {
+  var d = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (!(d >= 0)) return "";
+  if (d < 60) return "now";
+  if (d < 3600) return Math.floor(d / 60) + "m";
+  if (d < 86400) return Math.floor(d / 3600) + "h";
+  return Math.floor(d / 86400) + "d";
+}
+function followingPage() {
+  var m = $("#main");
+  m.innerHTML = '<div class="pg"><h2 class="ptitle">' + esc(t("Following developers")) + "</h2>" + skRows() + "</div>";
+  if (!session) { m.innerHTML = '<div class="pg"><h2 class="ptitle">' + esc(t("Following developers")) + '</h2><div class="empty">' + esc(t("Sign in to see this")) + '</div><button class="btn block" id="si">' + esc(t("Sign in with Google")) + "</button></div>"; $("#si").onclick = login; return; }
+  Promise.all([api("GET", "/rest/v1/follows?select=dev&order=created_at.desc"), loadAll().catch(function () { return []; })]).then(function (r) {
+    var ids = (r[0] || []).map(function (x) { return x.dev; });
+    var head = '<div class="pg"><h2 class="ptitle">' + esc(t("Following developers")) + "</h2>";
+    if (!ids.length) { m.innerHTML = head + '<div class="empty">' + esc(t("Not following anyone yet")) + "</div></div>"; return; }
+    return api("GET", "/rest/v1/profiles?select=id,name,avatar_url,verified&id=in.(" + ids.map(enc).join(",") + ")").then(function (ps) {
+      var by = {}; (ps || []).forEach(function (x) { by[x.id] = x; });
+      m.innerHTML = head + ids.map(function (id) {
+        var pr = by[id] || {}, n = (ALL || []).filter(function (a) { return a.owner === id; });
+        var name = pr.name || (n[0] && n[0].dev_name) || "Developer";
+        return '<a class="si" href="?dev=' + esc(id) + '" data-nav>' + avatar(name, pr.avatar_url || (n[0] && n[0].dev_avatar), 48) + '<div style="min-width:0"><b>' + esc(name) + (pr.verified ? '<span class="badge">✓</span>' : "") + '</b><div class="muted">' + n.length + " " + esc(t("apps")) + "</div></div></a>";
+      }).join("") + "</div>";
+    });
+  }).catch(function () { m.innerHTML = '<div class="pg">' + errBox() + "</div>"; });
+}
+function notifsPage() {
+  var m = $("#main");
+  m.innerHTML = '<div class="pg"><h2 class="ptitle">' + esc(t("Notifications")) + "</h2>" + skRows() + "</div>";
+  Promise.all([
+    api("GET", "/rest/v1/announcements?select=*&active=eq.true&order=created_at.desc&limit=30").catch(function () { return []; }),
+    session ? api("GET", "/rest/v1/user_messages?select=*&order=created_at.desc&limit=40").catch(function () { return []; }) : Promise.resolve([])
+  ]).then(function (r) {
+    var cut = Date.now() - 86400000;
+    var list = (r[0] || []).map(function (x) { return { t: x.title, b: x.body, at: x.created_at, own: false }; })
+      .concat((r[1] || []).map(function (x) { return { t: x.title, b: x.body, at: x.created_at, own: true, app: x.app_id }; }))
+      .filter(function (x) { return new Date(x.at).getTime() >= cut; })
+      .sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
+    m.innerHTML = '<div class="pg"><h2 class="ptitle">' + esc(t("Notifications")) + "</h2>" + (list.length ? list.map(function (x) {
+      return '<div class="nt"' + (x.app ? ' data-app="' + esc(x.app) + '" style="cursor:pointer"' : "") + '><img src="logo.png" alt=""><div style="min-width:0;flex:1"><b>' + esc(x.t || "") + '</b><div class="bd">' + esc(x.b || "") + '</div><div class="muted">' + esc(ago(x.at)) + "</div></div></div>";
+    }).join("") : '<div class="empty">' + esc(t("No new notifications")) + "</div>") + "</div>";
+    $$("[data-app]", m).forEach(function (e) { e.onclick = function () { go("?app=" + enc(e.getAttribute("data-app"))); }; });
   });
 }
 
@@ -833,9 +899,9 @@ function devPage(id) {
     var self = session && session.id === id;
     var name = p.name || (apps[0] && apps[0].dev_name) || "Developer";
     document.title = name + " - AppQora Store";
-    var h = '<div class="pg" style="max-width:1000px">' + backBtn("", '<button class="ibtn" id="shb" aria-label="Share">' + IC.share + '</button>') + '<div class="box"><div class="dev">' + avatar(name, p.avatar_url || (apps[0] && apps[0].dev_avatar), 68) + '<div style="flex:1;min-width:0"><h1 style="margin:0;font-size:22px;word-break:break-word">' + esc(name) +
+    var h = '<div class="pg" style="max-width:1000px"><div class="box" style="margin-top:14px"><div class="dev">' + avatar(name, p.avatar_url || (apps[0] && apps[0].dev_avatar), 68) + '<div style="flex:1;min-width:0"><h1 style="margin:0;font-size:22px;word-break:break-word">' + esc(name) +
       (p.verified ? '<span class="badge">✓</span>' : "") + '</h1><div class="muted"><span id="fc">' + followers + "</span> " + esc(t("followers")) + " · " + apps.length + " " + esc(t("apps")) + "</div></div>" +
-      (self ? "" : '<button class="btn sm' + (following ? " soft" : "") + '" id="fl">' + esc(following ? t("Following") : t("Follow")) + "</button>") + "</div>" +
+      "</div><div style=\"display:flex;gap:10px;margin-top:14px\">" + (self ? "" : '<button class="btn sm' + (following ? " soft" : "") + '" id="fl" style="flex:1">' + esc(following ? t("Following") : t("Follow")) + "</button>") + '<button class="btn sm soft" id="shb" style="flex:1">' + esc(t("Share")) + "</button></div>" +
       (p.bio ? '<p class="desc">' + esc(p.bio) + "</p>" : "") + socialHtml(p.links) + "</div>";
     h += '<div class="sec"><h2>' + esc(t("Apps by this developer")) + '</h2></div><div class="rows">' + apps.map(row).join("") + "</div></div>";
     m.innerHTML = h;
@@ -852,22 +918,37 @@ function devPage(id) {
 }
 
 /* ============ account ============ */
+var THEMES = ["system", "light", "dark"];
+function applyTheme() { var v = LS.get("theme", "system"); if (v === "system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", v); }
+function mi(id, ic, title, sub, href) {
+  var inner = "<i>" + ic + "</i><div><b>" + esc(title) + "</b>" + (sub ? "<span>" + esc(sub) + "</span>" : "") + "</div>" + IC.chev;
+  return href ? '<a class="mi" id="' + id + '" href="' + href + '"' + (href.charAt(0) === "?" ? " data-nav" : ' target="_blank" rel="noopener noreferrer"') + ">" + inner + "</a>" : '<button class="mi" id="' + id + '">' + inner + "</button>";
+}
 function mePage() {
-  var m = $("#main"), h = '<div class="pg"><div class="box" style="text-align:center;padding:28px 16px">';
-  if (session) h += avatar(session.name, session.avatar, 84) + '<h2 style="margin:12px 0 2px">' + esc(session.name || "") + '</h2><div class="muted">' + esc(t("Signed in as")) + '</div><div style="margin-top:18px"><button class="btn soft" id="so">' + esc(t("Sign out")) + "</button></div>";
+  var m = $("#main"), h = '<div class="pg"><div class="box hdr">';
+  if (session) h += avatar(session.name, session.avatar, 84) + '<h2 style="margin:12px 0 2px">' + esc(session.name || "") + '</h2><div class="muted">' + esc(t("Signed in as")) + "</div>";
   else h += '<img src="logo.png" style="width:84px;height:84px;border-radius:22px" alt=""><h2 style="margin:12px 0 14px">AppQora Store</h2><button class="btn" id="si">' + esc(t("Sign in with Google")) + "</button>";
-  h += "</div>";
-  if (wish.length) h += '<a class="box" style="display:block;color:var(--tx)" href="?tab=wish" data-nav><b>' + wish.length + "</b> " + esc(t("apps in your wishlist")) + "</a>";
-  if (deferredPrompt) h += '<button class="btn block" id="pwa" style="margin-top:12px">' + esc(t("Install app")) + "</button>";
-  h += '<a class="btn line block" style="margin-top:12px" href="' + APPQORA_APK + '">' + esc(t("Get the AppQora app")) + "</a></div>";
+  h += "</div><div class=\"box\" style=\"padding:6px 10px\">" +
+    mi("m1", IC.heartOn, t("Favorite apps"), wish.length ? wish.length + " " + t("apps") : "", "?tab=wish") +
+    mi("m2", IC.users, t("Following developers"), "", "?tab=following") +
+    mi("m3", IC.bell, t("Notifications"), "", "?tab=notifs") + "</div>" +
+    '<div class="box" style="padding:6px 10px">' +
+    mi("m4", IC.send, t("Join our community"), t("Chat, get help and updates"), "https://t.me/AppQora") +
+    mi("m5", IC.upload, t("Publish your app"), t("Download AppQora to publish apps"), APPQORA_APK) +
+    mi("m6", IC.dl, t("Get the AppQora app"), "", APPQORA_APK) + "</div>" +
+    '<div class="box" style="padding:6px 10px">' + mi("m7", IC.theme, t("Theme"), t(LS.get("theme", "system") === "system" ? "System" : LS.get("theme", "system") === "light" ? "Light" : "Dark"), "") +
+    (deferredPrompt ? mi("m8", IC.dl, t("Install app"), "", "") : "") + (session ? mi("m9", IC.out, t("Sign out"), "", "") : "") + "</div></div>";
   m.innerHTML = h;
-  var so = $("#so"), si = $("#si"), pw = $("#pwa");
-  if (so) so.onclick = logout; if (si) si.onclick = login; if (pw) pw.onclick = function () { $("#instBtn").click(); };
+  var si = $("#si"); if (si) si.onclick = login;
+  var th = $("#m7"); if (th) th.onclick = function () { var c = LS.get("theme", "system"); LS.set("theme", THEMES[(THEMES.indexOf(c) + 1) % 3]); applyTheme(); mePage(); };
+  var pw = $("#m8"); if (pw) pw.onclick = function () { $("#instBtn").click(); };
+  var so = $("#m9"); if (so) so.onclick = logout;
 }
 
 /* ============ router ============ */
+var lastTab = "nApps";
 function setTab(name) {
-  ["nHome", "nCats", "nWish", "nMe"].forEach(function (id) { $("#" + id).className = ""; });
+  ["nGames", "nApps", "nSearch", "nMe"].forEach(function (id) { $("#" + id).className = ""; });
   $("#" + name).className = "on";
 }
 function route() {
@@ -875,25 +956,32 @@ function route() {
   var p = new URLSearchParams(location.search), m = $("#main");
   document.title = "AppQora Store";
   m.classList.remove("enter"); void m.offsetWidth; m.classList.add("enter");
-  var tab = p.get("tab"), qv = p.get("q");
-  setTab(tab === "cats" ? "nCats" : tab === "wish" ? "nWish" : tab === "me" ? "nMe" : "nHome");
-  if (p.get("app")) appPage(p.get("app"));
-  else if (p.get("dev")) devPage(p.get("dev"));
-  else if (qv || p.get("s") != null) searchPage(qv || "");
-  else if (p.get("cat")) withData(function () { listPage(p.get("cat"), ALL.filter(function (a) { return a.category === p.get("cat"); }), { sort: "dl" }); });
-  else if (p.get("col") != null && p.get("col") !== "") withData(function () { var i = +p.get("col"); listPage(t((COLLECTIONS[i] || {}).n || ""), colItems(i), { fixed: true }); });
-  else if (p.get("list")) withData(function () {
-    var k = p.get("list");
-    if (k === "popular") listPage(t("Popular"), sortBy(ALL, "dl"), { sort: "dl" });
-    else if (k === "top") listPage(t("Top rated"), sortBy(ALL.filter(function (a) { return a.rating_count; }), "rate"), { sort: "rate" });
-    else if (k === "new") listPage(t("New & updated"), sortBy(ALL, "upd"), { sort: "upd" });
+  var tab = p.get("tab"), qv = p.get("q"), mode = p.get("m");
+  var col = p.get("col") != null && p.get("col") !== "";
+  var kind = p.get("app") ? "app" : p.get("dev") ? "dev" : (qv || p.get("s") != null || tab === "search") ? "search" : p.get("cat") ? "cat" : col ? "col" : p.get("list") ? "list" :
+    ({ cats: "cats", wish: "wish", following: "following", notifs: "notifs", me: "me", games: "games" })[tab] || "apps";
+  var tabOf = { search: "nSearch", me: "nMe", wish: "nMe", following: "nMe", notifs: "nMe", games: "nGames", apps: "nApps", cats: "nApps" };
+  if (tabOf[kind]) lastTab = tabOf[kind];
+  setTab(lastTab);
+  if (kind === "app") appPage(p.get("app"));
+  else if (kind === "dev") devPage(p.get("dev"));
+  else if (kind === "search") searchPage(qv || "");
+  else if (kind === "cat") withData(function () { listPage(p.get("cat"), ALL.filter(function (a) { return a.category === p.get("cat"); }), { sort: "dl" }); });
+  else if (kind === "col") withData(function () { var i = +p.get("col"); listPage(t((COLLECTIONS[i] || {}).n || ""), colItems(i), { fixed: true }); });
+  else if (kind === "list") withData(function () {
+    var k = p.get("list"), pool = poolOf(ALL, mode);
+    if (k === "popular") listPage(t("Popular"), sortBy(pool, "dl"), { sort: "dl" });
+    else if (k === "top") listPage(t("Top rated"), sortBy(pool.filter(function (a) { return a.rating_count; }), "rate"), { sort: "rate" });
+    else if (k === "new") listPage(t("New & updated"), sortBy(pool, "upd"), { sort: "upd" });
     else if (k === "recent") listPage(t("Recently viewed"), recent.map(function (id) { return BYID[id]; }).filter(Boolean), { fixed: true });
-    else listPage(t("All"), ALL);
+    else listPage(t("All"), pool);
   });
-  else if (tab === "cats") catsPage();
-  else if (tab === "wish") wishPage();
-  else if (tab === "me") mePage();
-  else home();
+  else if (kind === "cats") catsPage();
+  else if (kind === "wish") wishPage();
+  else if (kind === "following") followingPage();
+  else if (kind === "notifs") notifsPage();
+  else if (kind === "me") mePage();
+  else home(kind === "games" ? "games" : "apps");
 }
 
 /* ============ pull to refresh ============ */
@@ -937,10 +1025,13 @@ function initSW() {
 }
 
 /* ============ start ============ */
-$("#nHome").onclick = function () { go(""); };
-$("#nCats").onclick = function () { go("?tab=cats"); };
-$("#nWish").onclick = function () { go("?tab=wish"); };
+$("#nGames").onclick = function () { go("?tab=games"); };
+$("#nApps").onclick = function () { go(""); };
+$("#nSearch").onclick = function () { go("?tab=search"); };
 $("#nMe").onclick = function () { go("?tab=me"); };
+applyTheme();
+/* if the browser forces "desktop site" on a phone, scale the page back to phone width */
+try { if (window.matchMedia("(pointer:coarse)").matches && screen.width && window.innerWidth > screen.width * 1.4) document.documentElement.style.zoom = window.innerWidth / screen.width; } catch (e) {}
 renderChrome(); netState();
 consumeLoginRedirect().then(function () { renderChrome(); route(); initSW(); });
 </script>
